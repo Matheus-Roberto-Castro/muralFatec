@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 97%;
+    --foreground: 210 11% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 15%;
+
+    --primary: 350 80% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 180 45% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 10% 92%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 180 45% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 10% 88%;
+    --input: 210 10% 88%;
+    --ring: 350 80% 35%;
+
+    --radius: 0.75rem;
+
+    --toolbar-bg: 210 15% 12%;
+    --hero-overlay: 210 15% 8%;
+    --login-bg: 210 10% 20%;
+    --login-card: 0 0% 100%;
+
+    --sidebar-background: 210 15% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 350 80% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 45% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 10% 20%;
+    --sidebar-ring: 350 80% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold 
+           hover:opacity-90 transition-all shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground px-6 py-3 rounded-lg font-semibold 
+           hover:opacity-90 transition-all shadow-sm;
+  }
+
+  .btn-danger {
+    @apply bg-destructive text-destructive-foreground px-4 py-2 rounded-lg font-semibold 
+           hover:opacity-90 transition-all;
+  }
+
+  .btn-toolbar {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg bg-muted text-foreground 
+           placeholder:text-muted-foreground border border-border outline-none 
+           focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all;
+  }
+
+  .hero-section {
+    @apply relative w-full min-h-[280px] bg-cover bg-center flex items-center justify-center;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-[hsl(210_15%_8%/0.7)] to-[hsl(210_15%_8%/0.85)];
+  }
+
+  .login-overlay {
+    @apply fixed inset-0 bg-[hsl(var(--login-bg))] bg-opacity-80 backdrop-blur-sm
+           flex items-center justify-center z-50;
+  }
+
+  .login-card {
+    @apply bg-[hsl(var(--login-card))] rounded-2xl p-8 w-full max-w-md shadow-2xl border border-border;
+  }
+
+  .toolbar {
+    @apply bg-[hsl(var(--toolbar-bg))] px-6 py-3 flex items-center justify-between shadow-lg;
+  }
+}
